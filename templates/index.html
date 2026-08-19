@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Agenda de Contatos</h1>
+
+        <form id="form-contato">
+            <input type="hidden" id="contato_id">
+            <div class="campos">
+                <input type="text" id="nome" placeholder="Nome" required>
+                <input type="text" id="telefone" placeholder="Telefone">
+                <input type="email" id="email" placeholder="E-mail">
+            </div>
+            <div class="botoes">
+                <button type="submit" id="salvar">Salvar</button>
+                <button type="button" id="cancelar" class="secundario" style="display: none;">Cancelar</button>
+            </div>
+        </form>
+
+        <div class="pesquisa">
+            <input type="text" id="busca" placeholder="Pesquisar por nome, telefone ou e-mail">
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-contatos">
+
+            </tbody>
+        </table>
+
+        <p id="vazio" class="vazio" style="display:none;">Nenhum contato encontrado</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+</body>
+</html>
